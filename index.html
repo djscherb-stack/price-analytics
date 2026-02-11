@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Динамика средней цены по неделям</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page__header">
+        <div>
+          <p class="page__eyebrow">Интерактивная витрина</p>
+          <h1>Средняя цена по неделям и месяцам</h1>
+          <p class="page__lead">
+            Сравнивайте динамику цен по каждому виду номенклатуры в недельном или
+            помесячном разрезе. Таблица пригодна для копирования в финансовые модели.
+          </p>
+        </div>
+        <div class="page__hint">
+          <strong>Как использовать</strong>
+          <p>
+            Выберите режим просмотра, задайте базовую неделю или месяц, а затем
+            копируйте строки в свою модель. Цвет и знак в ячейке показывают отклонение
+            от выбранной базы.
+          </p>
+        </div>
+      </header>
+
+      <section class="controls" aria-label="Панель управления таблицей">
+        <fieldset class="control-block">
+          <legend>Режим просмотра</legend>
+          <label>
+            <input type="radio" name="viewMode" value="week" checked />
+            Недельный
+          </label>
+          <label>
+            <input type="radio" name="viewMode" value="month" />
+            Помесячный
+          </label>
+        </fieldset>
+
+        <label class="control-block">
+          <span>Базовая точка сравнения</span>
+          <select id="basePeriod" aria-label="Выбор базового периода"></select>
+        </label>
+
+        <div class="control-block control-block--legend">
+          <span class="legend legend--rise">Рост</span>
+          <span class="legend legend--fall">Снижение</span>
+          <span class="legend legend--flat">Без изменений</span>
+        </div>
+      </section>
+
+      <section class="table-section">
+        <div class="table-container" id="tableContainer" aria-live="polite">
+          <div class="loader">Загружаем данные...</div>
+        </div>
+      </section>
+    </main>
+
+    <noscript>
+      Для работы интерактивной таблицы необходим JavaScript. Пожалуйста, включите его.
+    </noscript>
+    <script type="module" src="scripts/app.js"></script>
+  </body>
+</html>
